@@ -1,13 +1,11 @@
 # cachesim: a fast, tested CPU cache simulator
 
-[![ci](https://github.com/zer0xor1/LRU_Cache_Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/zer0xor1/LRU_Cache_Simulator/actions/workflows/ci.yml)
-
 A C++17 simulator for set-associative CPU caches and multi-level cache hierarchies.
 Give it a memory trace (from Valgrind, a generator, or a file) and a cache shape. It tells you
 what hits, what misses, **why** each miss happened, how much memory traffic you cause, and the
 average memory access time.
 
-This started as a fork of a small 2019 LRU simulator. It is now a ground-up rewrite: the
+This started from a small open-source LRU simulator. It is now a ground-up rewrite: the
 original had undefined behaviour and silently simulated the wrong cache size for its own
 example config. The rewrite reproduces the original's correct results exactly, fixes the
 bugs, and adds the features a real cache study needs.
@@ -237,7 +235,7 @@ keeps memory flat: 20 million accesses piped through stdin peaked at 55 MB RSS, 
 
 ## Fixes to the original
 
-The audit found these problems in the forked code. Each one has a test now.
+The audit found these problems in the original code. Each one has a test now.
 
 | Problem in the original | Effect | Now |
 |---|---|---|
@@ -262,13 +260,12 @@ tests/              unit, property, differential and regression tests (no depend
 web/                interactive visualizer + JavaScript engine + Next.js embed
 configs/            example configurations, including the original format
 traces/             the original trace, a real Valgrind trace and generated samples
-docs/               design notes, audit, benchmarks, interview notes, charts
+docs/               design notes, audit, benchmarks, charts
 legacy/original/    the unmodified original code, used for benchmarks and regression
 ```
 
 ## Credits
 
-Forked from [brunogracia/cachesimulator](https://github.com/brunogracia/cachesimulator) by
-Bruno E. Gracia Villalobos and Ryan Walker (2019). Their code and example trace are kept in
-`legacy/original/` and `traces/example.trc`. Everything else was rewritten by Subha Kar and
-is released under the MIT license.
+Started from an existing open-source LRU simulator. Its code and example trace are kept in
+`legacy/original/` and `traces/example.trc`. Everything else is a rewrite, released under the
+MIT license.
